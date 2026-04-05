@@ -163,6 +163,16 @@ func TestAccUser_existing_mac_allow(t *testing.T) {
 				),
 			},
 			userImportStep("unifi_user.test"),
+			{
+				// Imported state from older provider versions can still have null meta
+				// attributes even when the config wants explicit allow/skip behavior.
+				Config: testAccUserConfig_existing(mac, name, "tfacc note", true, true),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("unifi_user.test", "allow_existing", "true"),
+					resource.TestCheckResourceAttr("unifi_user.test", "skip_forget_on_destroy", "true"),
+				),
+			},
+			userImportStep("unifi_user.test"),
 		},
 	})
 }
