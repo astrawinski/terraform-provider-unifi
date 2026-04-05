@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
-	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	pt "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/testing"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 

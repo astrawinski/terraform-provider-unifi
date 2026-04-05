@@ -2,7 +2,7 @@ package acctest
 
 import (
 	"fmt"
-	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
+	pt "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/testing"
 	"github.com/hashicorp/terraform-plugin-testing/helper/acctest"
 	"testing"
 

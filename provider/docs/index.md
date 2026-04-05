@@ -240,5 +240,5 @@ For developers extending or customizing the provider:
 If you encounter issues during migration:
 
 1. Check the [documentation](https://registry.terraform.io/providers/astrawinski/unifi/latest/docs)
-2. Review examples in the [GitHub repository](https://github.com/astrawinski/unifi-terraform-provider/provider)
+2. Review examples in the [GitHub repository](https://github.com/astrawinski/terraform-provider-unifi/provider)
 3. Open an issue on GitHub for assistance

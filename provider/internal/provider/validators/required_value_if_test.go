@@ -16,7 +16,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/validators"
 )
 
 // Common test case structure for string conditions

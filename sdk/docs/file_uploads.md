@@ -22,7 +22,7 @@ import (
 	"context"
 	"log"
 
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 )
 
 func main() {

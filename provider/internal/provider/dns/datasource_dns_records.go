@@ -3,8 +3,8 @@ package dns
 import (
 	"context"
 	"fmt"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
-	ut "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	ut "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/types"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"

@@ -77,7 +77,7 @@ if err != nil {
 
 ## Migration Steps
 
-1. Replace imports from `github.com/paultyng/go-unifi` with `github.com/astrawinski/unifi-terraform-provider/sdk`.
+1. Replace imports from `github.com/paultyng/go-unifi` with `github.com/astrawinski/terraform-provider-unifi/sdk`.
 2. Replace manual client construction with `NewClient` and `ClientConfig`.
 3. If you skip TLS verification today, use `VerifySSL: false` in `ClientConfig`.
 4. Remove explicit `Login()` calls unless you intentionally use bare-client initialization.

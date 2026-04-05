@@ -2,7 +2,7 @@ package utils
 
 import (
 	"errors"
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"reflect"
 	"strings"

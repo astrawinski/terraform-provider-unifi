@@ -3,11 +3,11 @@ package base
 import (
 	"context"
 	"errors"
-	ut "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
+	ut "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/types"
 	"sync"
 	"testing"
 
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"

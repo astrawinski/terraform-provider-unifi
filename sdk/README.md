@@ -27,7 +27,7 @@ For package-level details, start with [`docs/readme.md`](docs/readme.md) and [`d
 The canonical module path is:
 
 ```text
-github.com/astrawinski/unifi-terraform-provider/sdk
+github.com/astrawinski/terraform-provider-unifi/sdk
 ```
 
 ## Provenance
