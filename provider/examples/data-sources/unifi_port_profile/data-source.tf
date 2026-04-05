@@ -1,2 +1,3 @@
-data "unifi_port_profile" "all" {
+data "unifi_port_profile" "poe" {
+  name = "POE Disabled"
 }

@@ -42,13 +42,15 @@ var (
 
 	ipV6RAPriorityRegexp   = regexp.MustCompile("high|medium|low")
 	validateIpV6RAPriority = validation.StringMatch(ipV6RAPriorityRegexp, "invalid IPv6 RA priority")
+
+	networkPurposes = []string{"corporate", "guest", "remote-user-vpn", "site-vpn", "vpn-client", "wan", "vlan-only"}
 )
 
 func ResourceNetwork() *schema.Resource {
 	return &schema.Resource{
 		Description: "The `unifi_network` resource manages networks in your UniFi environment, including WAN, LAN, and VLAN networks. " +
 			"This resource enables you to:\n\n" +
-			"* Create and manage different types of networks (corporate, guest, WAN, VLAN-only)\n" +
+			"* Create and manage different types of networks (corporate, guest, remote-user VPN, site-to-site VPN, VPN client, WAN, VLAN-only)\n" +
 			"* Configure network addressing and DHCP settings\n" +
 			"* Set up IPv6 networking features\n" +
 			"* Manage DHCP relay and DNS settings\n" +
@@ -90,12 +92,15 @@ func ResourceNetwork() *schema.Resource {
 				Description: "The purpose/type of the network. Must be one of:\n" +
 					"* `corporate` - Standard network for corporate use with full access\n" +
 					"* `guest` - Isolated network for guest access with limited permissions\n" +
+					"* `remote-user-vpn` - Remote user VPN server network\n" +
+					"* `site-vpn` - Site-to-site VPN network\n" +
+					"* `vpn-client` - Outbound VPN client network\n" +
 					"* `wan` - External network connection (WAN uplink)\n" +
 					"* `vlan-only` - VLAN network without DHCP services",
 				Type:         schema.TypeString,
 				Required:     true,
 				ForceNew:     true,
-				ValidateFunc: validation.StringInSlice([]string{"corporate", "guest", "wan", "vlan-only"}, false),
+				ValidateFunc: validation.StringInSlice(networkPurposes, false),
 			},
 			"vlan_id": {
 				Description: "The VLAN ID for this network. Valid range is 0-4096. Common uses:\n" +
@@ -115,11 +120,12 @@ func ResourceNetwork() *schema.Resource {
 				ValidateFunc:     utils.CidrValidate,
 			},
 			"network_group": {
-				Description: "The network group for this network. Default is 'LAN'. For WAN networks, use 'WAN' or 'WAN2'. " +
+				Description: "The network group for this network. LAN-style networks default to `LAN` when omitted. " +
+					"For WAN networks, use `WAN` or `WAN2`. VPN-style networks should usually leave this unset. " +
 					"Network groups help organize and apply policies to multiple networks.",
 				Type:     schema.TypeString,
 				Optional: true,
-				Default:  "LAN",
+				Computed: true,
 			},
 			"dhcp_start": {
 				Description: "The starting IPv4 address of the DHCP range. Examples:\n" +
@@ -292,13 +298,13 @@ func ResourceNetwork() *schema.Resource {
 			},
 			"ipv6_interface_type": {
 				Description: "Specifies the IPv6 connection type. Must be one of:\n" +
-					"* `none` - IPv6 disabled (default)\n" +
+					"* `none` - IPv6 disabled for LAN-style networks when omitted\n" +
 					"* `static` - Static IPv6 addressing\n" +
 					"* `pd` - Prefix Delegation from upstream\n\n" +
 					"Choose based on your IPv6 deployment strategy and ISP capabilities.",
 				Type:         schema.TypeString,
 				Optional:     true,
-				Default:      "none",
+				Computed:     true,
 				ValidateFunc: validateIpV6InterfaceType,
 			},
 			"ipv6_static_subnet": {
@@ -559,6 +565,16 @@ func resourceNetworkCreate(ctx context.Context, d *schema.ResourceData, meta int
 func resourceNetworkGetResourceData(d *schema.ResourceData, meta interface{}) (*unifi.Network, error) {
 	// c := meta.(*provider.Client)
 
+	purpose := d.Get("purpose").(string)
+	networkGroup := d.Get("network_group").(string)
+	if networkGroup == "" {
+		networkGroup = defaultNetworkGroupForPurpose(purpose)
+	}
+	ipv6InterfaceType := d.Get("ipv6_interface_type").(string)
+	if ipv6InterfaceType == "" {
+		ipv6InterfaceType = defaultIPv6InterfaceTypeForPurpose(purpose)
+	}
+
 	vlan := d.Get("vlan_id").(int)
 	dhcpDNS, err := utils.ListToStringSlice(d.Get("dhcp_dns").([]interface{}))
 	if err != nil {
@@ -575,10 +591,10 @@ func resourceNetworkGetResourceData(d *schema.ResourceData, meta interface{}) (*
 
 	return &unifi.Network{
 		Name:              d.Get("name").(string),
-		Purpose:           d.Get("purpose").(string),
+		Purpose:           purpose,
 		VLAN:              vlan,
 		IPSubnet:          utils.CidrOneBased(d.Get("subnet").(string)),
-		NetworkGroup:      d.Get("network_group").(string),
+		NetworkGroup:      networkGroup,
 		DHCPDStart:        d.Get("dhcp_start").(string),
 		DHCPDStop:         d.Get("dhcp_stop").(string),
 		DHCPDEnabled:      d.Get("dhcp_enabled").(bool),
@@ -613,7 +629,7 @@ func resourceNetworkGetResourceData(d *schema.ResourceData, meta interface{}) (*
 		DHCPDV6Start:     d.Get("dhcp_v6_start").(string),
 		DHCPDV6Stop:      d.Get("dhcp_v6_stop").(string),
 
-		IPV6InterfaceType:       d.Get("ipv6_interface_type").(string),
+		IPV6InterfaceType:       ipv6InterfaceType,
 		IPV6Subnet:              d.Get("ipv6_static_subnet").(string),
 		IPV6PDInterface:         d.Get("ipv6_pd_interface").(string),
 		IPV6PDPrefixid:          d.Get("ipv6_pd_prefixid").(string),
@@ -648,6 +664,24 @@ func resourceNetworkGetResourceData(d *schema.ResourceData, meta interface{}) (*
 		WANDNS3: append(wanDNS, "", "", "")[2],
 		WANDNS4: append(wanDNS, "", "", "", "")[3],
 	}, nil
+}
+
+func defaultNetworkGroupForPurpose(purpose string) string {
+	switch purpose {
+	case "corporate", "guest", "vlan-only":
+		return "LAN"
+	default:
+		return ""
+	}
+}
+
+func defaultIPv6InterfaceTypeForPurpose(purpose string) string {
+	switch purpose {
+	case "remote-user-vpn", "site-vpn", "vpn-client":
+		return ""
+	default:
+		return "none"
+	}
 }
 
 func resourceNetworkSetResourceData(resp *unifi.Network, d *schema.ResourceData, site string) diag.Diagnostics {

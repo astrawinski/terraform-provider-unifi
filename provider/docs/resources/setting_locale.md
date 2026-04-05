@@ -10,6 +10,8 @@ description: |-
 
 Manages locale settings for a UniFi site.
 
+Current UniFi OS console controllers may expose this setting through the getter path while rejecting updates with `api.err.NoEdit`.
+
 ## Example Usage
 
 ```terraform

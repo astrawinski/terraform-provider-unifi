@@ -152,7 +152,7 @@ resource "unifi_firewall_rule" "test" {
 	ruleset = "LAN_IN"
   enabled = %[2]t
 
-	rule_index = 2010
+	rule_index = 20010
 
 	protocol = "all"
 
@@ -170,7 +170,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LAN_IN"
 
-	rule_index = 2011
+	rule_index = 20011
 
 	protocol = "tcp"
 
@@ -189,7 +189,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LAN_LOCAL"
 
-	rule_index = 2012
+	rule_index = 20012
 
 	protocol      = "icmp"
 	icmp_typename = "echo-request"
@@ -218,7 +218,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LAN_IN"
 
-	rule_index = 2013
+	rule_index = 20013
 
 	protocol = "all"
 
@@ -253,7 +253,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LAN_IN"
 
-	rule_index = 2014
+	rule_index = 20014
 
 	protocol = "all"
 
@@ -288,7 +288,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LAN_IN"
 
-	rule_index = 2015
+	rule_index = 20015
 
 	protocol = "all"
 
@@ -323,7 +323,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "drop"
 	ruleset = "LANv6_IN"
 
-	rule_index = 2510
+	rule_index = 20016
 
 	protocol_v6 = "all"
 
@@ -341,7 +341,7 @@ resource "unifi_firewall_rule" "test" {
 	action  = "accept"
 	ruleset = "LANv6_IN"
 
-	rule_index = 2511
+	rule_index = 20017
 
 	protocol = "tcp"
 

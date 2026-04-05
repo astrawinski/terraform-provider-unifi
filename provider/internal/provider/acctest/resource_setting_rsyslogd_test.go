@@ -116,6 +116,28 @@ func TestAccSettingRsyslogdReEnable(t *testing.T) {
 	})
 }
 
+func TestAccSettingRsyslogdThisController(t *testing.T) {
+	AcceptanceTest(t, AcceptanceTestCase{
+		VersionConstraint: ">= 8.5",
+		Lock:              settingRsyslogdLock,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccSettingRsyslogdConfigThisController(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrSet("unifi_setting_rsyslogd.test", "id"),
+					resource.TestCheckResourceAttr("unifi_setting_rsyslogd.test", "site", "default"),
+					resource.TestCheckResourceAttr("unifi_setting_rsyslogd.test", "enabled", "true"),
+					resource.TestCheckResourceAttr("unifi_setting_rsyslogd.test", "this_controller", "true"),
+					resource.TestCheckResourceAttr("unifi_setting_rsyslogd.test", "this_controller_encrypted_only", "true"),
+					resource.TestCheckResourceAttr("unifi_setting_rsyslogd.test", "log_all_contents", "true"),
+				),
+				ConfigPlanChecks: pt.CheckResourceActions("unifi_setting_rsyslogd.test", plancheck.ResourceActionUpdate),
+			},
+			pt.ImportStepWithSite("unifi_setting_rsyslogd.test"),
+		},
+	})
+}
+
 // TestAccSettingRsyslogdValidation tests validation errors when trying to set fields with rsyslogd disabled
 func TestAccSettingRsyslogdValidation(t *testing.T) {
 	AcceptanceTest(t, AcceptanceTestCase{
@@ -184,6 +206,17 @@ resource "unifi_setting_rsyslogd" "test" {
   netconsole_enabled = true
   netconsole_host   = "192.168.1.150"
   netconsole_port   = 1514
+}
+`
+}
+
+func testAccSettingRsyslogdConfigThisController() string {
+	return `
+resource "unifi_setting_rsyslogd" "test" {
+  enabled                        = true
+  this_controller                = true
+  this_controller_encrypted_only = true
+  log_all_contents               = true
 }
 `
 }

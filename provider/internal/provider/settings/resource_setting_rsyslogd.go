@@ -170,7 +170,6 @@ func (r *rsyslogdResource) ConfigValidators(_ context.Context) []resource.Config
 			path.MatchRoot("this_controller"),
 			path.MatchRoot("this_controller_encrypted_only"),
 		),
-		validators.RequiredTogetherIf(path.MatchRoot("enabled"), types.BoolValue(true), path.MatchRoot("contents"), path.MatchRoot("ip")),
 	}
 }
 

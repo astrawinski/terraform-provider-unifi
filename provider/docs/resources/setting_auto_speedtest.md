@@ -13,6 +13,8 @@ The `unifi_setting_auto_speedtest` resource manages the automatic speedtest sett
 
 **NOTE:** Automatic speedtests where not verified and tested on all UniFi controller versions due to limitations of controller used in acceptance testing.
 
+Current UniFi OS controllers only accept auto speedtest schedules with minute `0`. A requested schedule such as `15 5 * * *` will be rejected by the provider before apply.
+
 ## Example Usage
 
 ```terraform
@@ -38,7 +40,7 @@ resource "unifi_setting_auto_speedtest" "example" {
 
 ### Optional
 
-- `cron` (String) Cron expression defining the schedule for automatic speedtests.
+- `cron` (String) Cron expression defining the schedule for automatic speedtests. Current UniFi OS controllers only accept schedules with minute `0`.
 - `site` (String) The name of the UniFi site where this resource should be applied. If not specified, the default site will be used.
 
 ### Read-Only

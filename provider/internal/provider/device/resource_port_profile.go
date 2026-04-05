@@ -97,7 +97,9 @@ func ResourcePortProfile() *schema.Resource {
 					"Examples:\n" +
 					"  * Use 'all' for uplink ports or connections to VLAN-aware devices\n" +
 					"  * Use 'native' for end-user devices or simple network connections\n" +
-					"  * Use 'customize' to create a selective trunk port (e.g., for a server needing access to specific VLANs)",
+					"  * Use 'customize' to create a selective trunk port (e.g., for a server needing access to specific VLANs)\n\n" +
+					"Newer UniFi controllers may store access-port profiles internally as `customize` while keeping the native network set. " +
+					"The provider treats that access-port readback as `native` in state.",
 				Type:         schema.TypeString,
 				Optional:     true,
 				Default:      "native",
@@ -448,7 +450,7 @@ func resourcePortProfileSetResourceData(resp *unifi.PortProfile, d *schema.Resou
 	d.Set("egress_rate_limit_kbps", resp.EgressRateLimitKbps)
 	d.Set("egress_rate_limit_kbps_enabled", resp.EgressRateLimitKbpsEnabled)
 	d.Set("excluded_network_ids", utils.StringSliceToSet(resp.ExcludedNetworkIDs))
-	d.Set("forward", resp.Forward)
+	d.Set("forward", normalizedPortProfileForward(resp))
 	d.Set("full_duplex", resp.FullDuplex)
 	d.Set("isolation", resp.Isolation)
 	d.Set("lldpmed_enabled", resp.LldpmedEnabled)
@@ -479,6 +481,16 @@ func resourcePortProfileSetResourceData(resp *unifi.PortProfile, d *schema.Resou
 	d.Set("voice_networkconf_id", resp.VoiceNetworkID)
 
 	return nil
+}
+
+func normalizedPortProfileForward(resp *unifi.PortProfile) string {
+	if resp.Forward == "customize" &&
+		resp.NATiveNetworkID != "" &&
+		len(resp.ExcludedNetworkIDs) == 0 {
+		return "native"
+	}
+
+	return resp.Forward
 }
 
 func resourcePortProfileRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {

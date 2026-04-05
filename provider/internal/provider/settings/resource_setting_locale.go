@@ -2,6 +2,8 @@ package settings
 
 import (
 	"context"
+	"fmt"
+	"github.com/filipowm/terraform-provider-unifi/internal/provider/utils"
 	ut "github.com/filipowm/terraform-provider-unifi/internal/provider/types"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 
@@ -56,9 +58,17 @@ type localeResource struct {
 	*base.GenericResource[*localeModel]
 }
 
+func checkLocaleUnsupportedError(err error) error {
+	if utils.IsServerErrorContains(err, "api.err.NoEdit") {
+		return fmt.Errorf("locale updates are not editable on this controller API path")
+	}
+	return err
+}
+
 func (r *localeResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manages locale settings for a UniFi site.",
+		MarkdownDescription: "Manages locale settings for a UniFi site.\n\n" +
+			"Current UniFi OS console controllers may expose this setting through the getter path while rejecting updates with `api.err.NoEdit`.",
 		Attributes: map[string]schema.Attribute{
 			"id":   ut.ID(),
 			"site": ut.SiteAttribute(),
@@ -82,7 +92,11 @@ func NewLocaleResource() resource.Resource {
 			return client.GetSettingLocale(ctx, site)
 		},
 		func(ctx context.Context, client *base.Client, site string, body interface{}) (interface{}, error) {
-			return client.UpdateSettingLocale(ctx, site, body.(*unifi.SettingLocale))
+			res, err := client.UpdateSettingLocale(ctx, site, body.(*unifi.SettingLocale))
+			if err != nil {
+				return nil, checkLocaleUnsupportedError(err)
+			}
+			return res, nil
 		},
 	)
 	return r

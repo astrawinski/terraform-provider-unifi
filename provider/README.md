@@ -1,9 +1,28 @@
-![Latest](https://img.shields.io/github/v/release/filipowm/terraform-provider-unifi)
-[![Docs](https://img.shields.io/badge/docs-reference-blue)](https://registry.terraform.io/providers/filipowm/unifi/latest)
-![Acceptance Tests](https://github.com/filipowm/terraform-provider-unifi/workflows/Acceptance%20Tests/badge.svg?event=push)
-![License](https://img.shields.io/github/license/filipowm/terraform-provider-unifi)
-
 # UniFi Terraform Provider
+
+This repo vendors this provider source under `terraform/providers/unifi/` and
+treats it as locally owned code.
+
+The subtree starts from the upstream
+`filipowm/terraform-provider-unifi` project, but changes here are maintained
+in the wsub repo and are not assumed to track upstream release cadence.
+
+The local provider build also points at the repo-owned SDK snapshot under
+`terraform/providers/go-unifi/` through a `replace` directive in `go.mod`.
+That keeps controller-compatibility fixes in the same review boundary as the
+provider code that depends on them.
+
+Use the upstream project history as source context, not as the only place
+future fixes or features can land.
+
+For repo-local development, build this provider with:
+
+```text
+scripts/network/unifi-provider-build.sh
+```
+
+That helper builds the local binary and can emit a Terraform CLI config that
+points `filipowm/unifi` at the repo-built provider through `dev_overrides`.
 
 A Terraform provider for managing Ubiquiti's UniFi network controller. This provider allows you to automate 
 the configuration of your UniFi network infrastructure using Terraform.
@@ -143,4 +162,3 @@ Our goal with this fork is to build upon their excellent work by:
 We are committed to maintaining a stable, current, and reliable Terraform Provider for UniFi Networks & Devices, ensuring that users have the best possible tools for managing their infrastructure.
 
 We thank the original authors for their invaluable contribution to the UniFi and Terraform communities, and we look forward to continuing this important work.
-

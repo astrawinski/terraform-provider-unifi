@@ -20,6 +20,14 @@ func TestAccDataPortProfile_default(t *testing.T) {
 }
 
 const testAccDataPortProfileConfig_default = `
+resource "unifi_port_profile" "test" {
+  name                  = "tfacc-port-profile"
+  forward               = "native"
+  native_networkconf_id = "644aaf2615375b0ad29eb9df"
+}
+
 data "unifi_port_profile" "default" {
+  name       = unifi_port_profile.test.name
+  depends_on = [unifi_port_profile.test]
 }
 `

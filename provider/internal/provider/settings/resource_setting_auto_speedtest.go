@@ -7,10 +7,13 @@ import (
 	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
 	ut "github.com/filipowm/terraform-provider-unifi/internal/provider/types"
 	"github.com/filipowm/terraform-provider-unifi/internal/provider/utils"
+	"github.com/filipowm/terraform-provider-unifi/internal/provider/validators"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"strings"
 )
 
 var (
@@ -45,6 +48,68 @@ func (d *autoSpeedtestModel) Merge(_ context.Context, other interface{}) diag.Di
 
 type autoSpeedtestResource struct {
 	*base.GenericResource[*autoSpeedtestModel]
+}
+
+func (a *autoSpeedtestResource) checkClientConfigured() diag.Diagnostics {
+	diags := diag.Diagnostics{}
+	if a.GetClient() == nil {
+		diags.AddError(
+			"Client Not Configured",
+			"Expected configured client. Please report this issue to the provider developers.",
+		)
+	}
+	return diags
+}
+
+func normalizeAutoSpeedtestCron(cron string) (string, bool) {
+	fields := strings.Fields(cron)
+	if len(fields) != 5 {
+		return "", false
+	}
+
+	fields[0] = "0"
+	return strings.Join(fields, " "), true
+}
+
+func (a *autoSpeedtestResource) applyAutoSpeedtestPlan(ctx context.Context, site string, plan *autoSpeedtestModel) (*unifi.SettingAutoSpeedtest, diag.Diagnostics) {
+	diags := diag.Diagnostics{}
+
+	body, bodyDiags := plan.AsUnifiModel(ctx)
+	if bodyDiags.HasError() {
+		diags.Append(bodyDiags...)
+		return nil, diags
+	}
+
+	res, err := a.Handlers.Update(ctx, a.GetClient(), site, body)
+	if err != nil {
+		diags.AddError("Error updating resource", err.Error())
+		return nil, diags
+	}
+
+	typed, ok := res.(*unifi.SettingAutoSpeedtest)
+	if !ok || typed == nil {
+		diags.AddError("Error updating resource", "No auto speedtest resource returned from the UniFi controller")
+		return nil, diags
+	}
+
+	desiredCron := plan.CronExpression.ValueString()
+	if desiredCron != "" && typed.CronExpr != desiredCron {
+		if normalizedCron, ok := normalizeAutoSpeedtestCron(desiredCron); ok && normalizedCron == typed.CronExpr {
+			diags.AddError(
+				"Controller normalized auto speedtest cron update",
+				fmt.Sprintf("Requested cron %q, but controller stored %q. This controller accepts hour/day changes for auto speedtests, but normalizes the minute field to 0.", desiredCron, typed.CronExpr),
+			)
+			return nil, diags
+		}
+
+		diags.AddError(
+			"Controller ignored auto speedtest cron update",
+			fmt.Sprintf("Requested cron %q, but controller kept %q. This controller accepts the request but does not persist cron changes through this setting path.", desiredCron, typed.CronExpr),
+		)
+		return nil, diags
+	}
+
+	return typed, diags
 }
 
 func checkAutoSpeedtestUnsupportedError(err error) error {
@@ -86,8 +151,11 @@ func (a *autoSpeedtestResource) Schema(_ context.Context, _ resource.SchemaReque
 			"id":   ut.ID(),
 			"site": ut.SiteAttribute(),
 			"cron": schema.StringAttribute{
-				MarkdownDescription: "Cron expression defining the schedule for automatic speedtests.",
+				MarkdownDescription: "Cron expression defining the schedule for automatic speedtests. Current UniFi OS controllers only accept schedules with minute `0`.",
 				Optional:            true,
+				Validators: []validator.String{
+					validators.AutoSpeedtestCron(),
+				},
 			},
 			"enabled": schema.BoolAttribute{
 				MarkdownDescription: "Whether the automatic speedtest is enabled.",
@@ -95,4 +163,52 @@ func (a *autoSpeedtestResource) Schema(_ context.Context, _ resource.SchemaReque
 			},
 		},
 	}
+}
+
+func (a *autoSpeedtestResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	resp.Diagnostics.Append(a.checkClientConfigured()...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	var plan autoSpeedtestModel
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	site := a.GetClient().ResolveSite(&plan)
+	res, diags := a.applyAutoSpeedtestPlan(ctx, site, &plan)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	plan.Merge(ctx, res)
+	plan.SetSite(site)
+	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+}
+
+func (a *autoSpeedtestResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	resp.Diagnostics.Append(a.checkClientConfigured()...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	var plan autoSpeedtestModel
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	site := a.GetClient().ResolveSite(&plan)
+	res, diags := a.applyAutoSpeedtestPlan(ctx, site, &plan)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	plan.Merge(ctx, res)
+	plan.SetSite(site)
+	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }

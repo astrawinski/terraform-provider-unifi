@@ -11,7 +11,7 @@ func DataPortProfile() *schema.Resource {
 	return &schema.Resource{
 		Description: "`unifi_port_profile` data source can be used to retrieve port profile configurations from your UniFi network. " +
 			"Port profiles define settings and behaviors for switch ports, including VLANs, PoE settings, and other port-specific configurations. " +
-			"This data source is particularly useful when you need to reference existing port profiles in switch port configurations.",
+			"This data source is particularly useful when you need to reference existing custom port profiles in switch port configurations.",
 
 		ReadContext: dataPortProfileRead,
 
@@ -29,11 +29,10 @@ func DataPortProfile() *schema.Resource {
 				Optional:    true,
 			},
 			"name": {
-				Description: "The name of the port profile to look up. This is the friendly name assigned to the profile in the UniFi controller. " +
-					"Defaults to \"All\" if not specified, which is the default port profile in UniFi.",
+				Description: "The name of the port profile to look up. This should be the explicit name of a custom port profile " +
+					"that exists in the UniFi controller. Built-in default profiles are not exposed consistently on newer controllers.",
 				Type:     schema.TypeString,
-				Optional: true,
-				Default:  "All",
+				Required: true,
 			},
 		},
 	}
@@ -51,6 +50,9 @@ func dataPortProfileRead(ctx context.Context, d *schema.ResourceData, meta inter
 	groups, err := c.ListPortProfile(ctx, site)
 	if err != nil {
 		return diag.FromErr(err)
+	}
+	if len(groups) == 0 {
+		return diag.Errorf("no port profiles were returned by the controller for site %s; built-in default profiles may not be exposed on this UniFi version", site)
 	}
 	for _, g := range groups {
 		if g.Name == name {

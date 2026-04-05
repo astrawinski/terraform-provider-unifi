@@ -39,7 +39,7 @@ func DataNetwork() *schema.Resource {
 
 			// read-only / computed
 			"purpose": {
-				Description: "The purpose of the network. One of `corporate`, `guest`, `wan`, or `vlan-only`.",
+				Description: "The purpose of the network. One of `corporate`, `guest`, `remote-user-vpn`, `site-vpn`, `vpn-client`, `wan`, or `vlan-only`.",
 				Type:        schema.TypeString,
 				Computed:    true,
 			},

@@ -28,6 +28,8 @@ Each site maintains its own:
 
 A UniFi controller can manage multiple sites, making it ideal for multi-tenant or distributed network deployments.
 
+Current UniFi OS console controllers may reject site creation, update, and deletion on the legacy `cmd/sitemgr` API path with `api.err.NotImplemented`.
+
 ## Example Usage
 
 ```terraform

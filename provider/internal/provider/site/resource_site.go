@@ -7,6 +7,7 @@ import (
 
 	"github.com/filipowm/go-unifi/unifi"
 	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
+	"github.com/filipowm/terraform-provider-unifi/internal/provider/utils"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
@@ -23,7 +24,8 @@ func ResourceSite() *schema.Resource {
 			"  * Wireless networks (WLANs)\n" +
 			"  * Security policies\n" +
 			"  * Device configurations\n\n" +
-			"A UniFi controller can manage multiple sites, making it ideal for multi-tenant or distributed network deployments.",
+			"A UniFi controller can manage multiple sites, making it ideal for multi-tenant or distributed network deployments.\n\n" +
+			"Current UniFi OS console controllers may reject site creation on the legacy `cmd/sitemgr` API path with `api.err.NotImplemented`.",
 
 		CreateContext: resourceSiteCreate,
 		ReadContext:   resourceSiteRead,
@@ -92,6 +94,9 @@ func resourceSiteCreate(ctx context.Context, d *schema.ResourceData, meta interf
 
 	resp, err := c.CreateSite(ctx, description)
 	if err != nil {
+		if utils.IsServerErrorContains(err, "api.err.NotImplemented") {
+			return diag.Errorf("site creation is not implemented on this controller API path; UniFi OS console controllers may reject `unifi_site` create with api.err.NotImplemented: %s", err)
+		}
 		return diag.FromErr(err)
 	}
 
@@ -135,6 +140,9 @@ func resourceSiteUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 
 	resp, err := c.UpdateSite(ctx, site.Name, site.Description)
 	if err != nil {
+		if utils.IsServerErrorContains(err, "api.err.NotImplemented") {
+			return diag.Errorf("site updates are not implemented on this controller API path; UniFi OS console controllers may reject `unifi_site` update with api.err.NotImplemented: %s", err)
+		}
 		return diag.FromErr(err)
 	}
 
@@ -145,5 +153,8 @@ func resourceSiteDelete(ctx context.Context, d *schema.ResourceData, meta interf
 	c := meta.(*base.Client)
 	id := d.Id()
 	_, err := c.DeleteSite(ctx, id)
+	if utils.IsServerErrorContains(err, "api.err.NotImplemented") {
+		return diag.Errorf("site deletion is not implemented on this controller API path; UniFi OS console controllers may reject `unifi_site` delete with api.err.NotImplemented: %s", err)
+	}
 	return diag.FromErr(err)
 }

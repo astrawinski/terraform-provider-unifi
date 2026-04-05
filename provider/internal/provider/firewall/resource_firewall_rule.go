@@ -24,8 +24,8 @@ func ResourceFirewallRule() *schema.Resource {
 			"This resource allows you to create and manage firewall rules that control traffic flow between different network segments (WAN, LAN, Guest) " +
 			"for both IPv4 and IPv6 traffic. Rules can be configured to allow, drop, or reject traffic based on various criteria including protocols, " +
 			"ports, and IP addresses.\n\n" +
-			"Rules are processed in order based on their `rule_index`, with lower numbers being processed first. Custom rules should use indices between " +
-			"2000-2999 or 4000-4999 to avoid conflicts with system rules.",
+			"Rules are processed in order based on their `rule_index`, with lower numbers being processed first. " +
+			"On current UniFi OS controllers, custom rules use the five-digit bands `20000-24999` or `40000-44999`.",
 
 		CreateContext: resourceFirewallRuleCreate,
 		ReadContext:   resourceFirewallRuleRead,
@@ -75,12 +75,11 @@ func ResourceFirewallRule() *schema.Resource {
 				ValidateFunc: validation.StringInSlice([]string{"WAN_IN", "WAN_OUT", "WAN_LOCAL", "LAN_IN", "LAN_OUT", "LAN_LOCAL", "GUEST_IN", "GUEST_OUT", "GUEST_LOCAL", "WANv6_IN", "WANv6_OUT", "WANv6_LOCAL", "LANv6_IN", "LANv6_OUT", "LANv6_LOCAL", "GUESTv6_IN", "GUESTv6_OUT", "GUESTv6_LOCAL"}, false),
 			},
 			"rule_index": {
-				Description: "The processing order for this rule. Lower numbers are processed first. Custom rules should use:\n" +
-					"  * 2000-2999 for rules processed before auto-generated rules\n" +
-					"  * 4000-4999 for rules processed after auto-generated rules",
+				Description: "The processing order for this rule. Lower numbers are processed first. Current UniFi OS controllers accept custom rule indices in these bands:\n" +
+					"  * 20000-24999 for the lower custom band\n" +
+					"  * 40000-44999 for the higher custom band",
 				Type:     schema.TypeInt,
 				Required: true,
-				// 2[0-9]{3}|4[0-9]{3}
 			},
 			"protocol": {
 				Description: "The IPv4 protocol this rule applies to. Common values (not all are listed) include:\n" +
@@ -296,6 +295,9 @@ func resourceFirewallRuleCreate(ctx context.Context, d *schema.ResourceData, met
 		if utils.IsServerErrorContains(err, "api.err.FirewallGroupTypeExists") {
 			return diag.Errorf("firewall rule groups must be of different group types (ie. a port group and address group): %s", err)
 		}
+		if utils.IsServerErrorContains(err, "api.err.FirewallRuleIndexOutOfRange") {
+			return diag.Errorf("firewall rule index %d is outside the controller-supported custom ranges; current UniFi OS controllers accept 20000-24999 or 40000-44999: %s", req.RuleIndex, err)
+		}
 
 		return diag.FromErr(err)
 	}
@@ -426,6 +428,9 @@ func resourceFirewallRuleUpdate(ctx context.Context, d *schema.ResourceData, met
 
 	resp, err := c.UpdateFirewallRule(ctx, site, req)
 	if err != nil {
+		if utils.IsServerErrorContains(err, "api.err.FirewallRuleIndexOutOfRange") {
+			return diag.Errorf("firewall rule index %d is outside the controller-supported custom ranges; current UniFi OS controllers accept 20000-24999 or 40000-44999: %s", req.RuleIndex, err)
+		}
 		return diag.FromErr(err)
 	}
 

@@ -4,7 +4,7 @@ page_title: "unifi_network Resource - terraform-provider-unifi"
 subcategory: ""
 description: |-
   The unifi_network resource manages networks in your UniFi environment, including WAN, LAN, and VLAN networks. This resource enables you to:
-  Create and manage different types of networks (corporate, guest, WAN, VLAN-only)Configure network addressing and DHCP settingsSet up IPv6 networking featuresManage DHCP relay and DNS settingsConfigure network groups and VLANs
+  Create and manage different types of networks (corporate, guest, remote-user VPN, site-to-site VPN, VPN client, WAN, VLAN-only)Configure network addressing and DHCP settingsSet up IPv6 networking featuresManage DHCP relay and DNS settingsConfigure network groups and VLANs
   Common use cases include:
   Setting up corporate and guest networks with different security policiesConfiguring WAN connectivity with various authentication methodsCreating VLANs for network segmentationManaging DHCP and DNS services for network clients
 ---
@@ -13,7 +13,7 @@ description: |-
 
 The `unifi_network` resource manages networks in your UniFi environment, including WAN, LAN, and VLAN networks. This resource enables you to:
 
-* Create and manage different types of networks (corporate, guest, WAN, VLAN-only)
+* Create and manage different types of networks (corporate, guest, remote-user VPN, site-to-site VPN, VPN client, WAN, VLAN-only)
 * Configure network addressing and DHCP settings
 * Set up IPv6 networking features
 * Manage DHCP relay and DNS settings
@@ -65,6 +65,9 @@ resource "unifi_network" "wan" {
 - `purpose` (String) The purpose/type of the network. Must be one of:
 * `corporate` - Standard network for corporate use with full access
 * `guest` - Isolated network for guest access with limited permissions
+* `remote-user-vpn` - Remote user VPN server network
+* `site-vpn` - Site-to-site VPN network
+* `vpn-client` - Outbound VPN client network
 * `wan` - External network connection (WAN uplink)
 * `vlan-only` - VLAN network without DHCP services
 

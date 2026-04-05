@@ -1,8 +1,3 @@
-data "unifi_port_profile" "disabled" {
-  # look up the built-in disabled port profile
-  name = "Disabled"
-}
-
 resource "unifi_port_profile" "poe" {
   name    = "poe"
   forward = "customize"
@@ -31,7 +26,7 @@ resource "unifi_device" "us_24_poe" {
   port_override {
     number          = 2
     name            = "disabled"
-    port_profile_id = data.unifi_port_profile.disabled.id
+    port_profile_id = unifi_port_profile.poe.id
   }
 
   # port aggregation for ports 11 and 12
