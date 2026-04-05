@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/filipowm/go-unifi/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
 )
 
 func TestNetworkUnmarshalJSON(t *testing.T) {

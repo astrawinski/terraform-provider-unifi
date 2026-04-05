@@ -1,10 +1,10 @@
 # Migrating from `paultyng/go-unifi`
 
-This guide will help you migrate from `paultyng/go-unifi` to `filipowm/go-unifi`. The main differences are in how the client is initialized, while all client methods remain the same, with additional methods covering of the UniFi Controller API.
+This guide explains how to migrate from `paultyng/go-unifi` to the SDK now maintained in this repository. The main differences are in client initialization and the expanded controller coverage added by later maintenance work.
 
 ## Client Initialization Changes
 
-### paultyng/go-unifi Style
+### `paultyng/go-unifi` style
 
 In the upstream library, client initialization typically looks like this:
 
@@ -31,9 +31,9 @@ if err != nil {
 }
 ```
 
-### filipowm/go-unifi Style
+### Current SDK style
 
-The new library provides a more structured and configurable approach:
+The maintained SDK provides a more structured and configurable approach:
 
 ```go
 // Using API Key (recommended, requires UniFi Controller 9.0.108+)
@@ -56,46 +56,31 @@ if err != nil {
 
 ## Key Differences
 
-1. **Client Creation**:
-   - Old: Manual client creation and configuration using setters. Client used is a struct.
-   - New: Builder pattern with `NewClient` function and `ClientConfig` struct. Client used is an [interface](../unifi/client.generated.go).
+1. **Client Creation**
+   Old code usually built a mutable client struct and configured it through setters.
+   The maintained SDK uses `NewClient` with a `ClientConfig` input.
 
-2. **Authentication**:
-   - Old: Only username/password authentication with explicit `Login()` call
-   - New: Supports both API Key (recommended) and username/password authentication
-   - New: Login is handled automatically during client creation
+2. **Authentication**
+   Upstream relied on username and password with an explicit `Login()` call.
+   The maintained SDK supports both API keys and username/password flows.
 
-3. **HTTP Client Configuration**:
-   - Old: Manual HTTP client configuration with `SetHTTPClient` and manual creation of `http.Client` and `cookiejar.Jar`
-   - New: Built-in configuration options through `ClientConfig`:
-     - `HttpTransportCustomizer` for transport-level customization
-     - `HttpRoundTripperProvider` for complete HTTP client control
+3. **HTTP Client Customization**
+   Upstream code commonly built and attached a custom `http.Client`.
+   The maintained SDK exposes transport and round-tripper hooks through `ClientConfig`.
 
-4. **Removed unifi.APIError**:
-   - Old: `unifi.APIError` struct for API errors
-   - New: Standard `unifi.ServerError` struct for API errors
+4. **Error Types**
+   Older code may rely on `unifi.APIError`.
+   The maintained SDK uses `unifi.ServerError`.
 
-5. **Additional Features in filipowm/go-unifi**:
-   - Validation modes (Soft, Hard, Disabled)
-   - Request/Response interceptors
-   - Custom error handling
-   - Comprehensive configuration options
+5. **Additional Features**
+   The maintained SDK adds validation modes, request and response interceptors, and broader compatibility fixes around current UniFi controller behavior.
 
 ## Migration Steps
 
-1. Replace the import from `github.com/paultyng/go-unifi` to `github.com/filipowm/go-unifi`
-2. Replace manual client creation with `NewClient` and appropriate `ClientConfig`
-3. If using TLS skip verification, use the `VerifySSL` option in `ClientConfig`:
-   ```go
-   client, err := unifi.NewClient(&unifi.ClientConfig{
-       BaseURL: "https://unifi.localdomain",
-       APIKey:  "your-api-key",
-       VerifySSL: false,
-   })
-   ```
-4. Remove explicit `Login()` calls as they are now handled automatically, unless you use [bare client initialization](./getting_started.md#BareClientInitialization)
-5. Replace usage of `unifi.APIError` with `unifi.ServerError`
+1. Replace imports from `github.com/paultyng/go-unifi` with `github.com/astrawinski/unifi-terraform-provider/sdk`.
+2. Replace manual client construction with `NewClient` and `ClientConfig`.
+3. If you skip TLS verification today, use `VerifySSL: false` in `ClientConfig`.
+4. Remove explicit `Login()` calls unless you intentionally use bare-client initialization.
+5. Replace handling for `unifi.APIError` with `unifi.ServerError`.
 
-The rest of your code using the client methods should continue to work as before, as the API methods remain the same.
-
-For details on configuring client, check [client configuration](./configuration.md).
+The rest of your client method usage should remain familiar. For more configuration details, see [configuration](./configuration.md).

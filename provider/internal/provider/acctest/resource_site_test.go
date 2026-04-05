@@ -3,7 +3,7 @@ package acctest
 import (
 	"context"
 	"fmt"
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"strings"
 	"testing"
 

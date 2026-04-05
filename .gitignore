@@ -1,0 +1,11 @@
+# Built provider artifacts
+dist/
+bin/
+
+# Terraform scratch
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+
+# Go coverage and caches
+coverage.out

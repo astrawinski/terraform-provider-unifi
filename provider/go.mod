@@ -1,8 +1,8 @@
-module github.com/filipowm/terraform-provider-unifi
+module github.com/astrawinski/unifi-terraform-provider/provider
 
 go 1.23.5
 
-replace github.com/filipowm/go-unifi v1.8.0 => ../sdk
+replace github.com/astrawinski/unifi-terraform-provider/sdk => ../sdk
 // replace github.com/hashicorp/terraform-plugin-docs => ../../hashicorp/terraform-plugin-docs
 // replace github.com/hashicorp/terraform-plugin-sdk/v2 => ../../hashicorp/terraform-plugin-sdk
 
@@ -10,7 +10,7 @@ require (
 	github.com/apparentlymart/go-cidr v1.1.0
 	github.com/biter777/countries v1.7.5
 	github.com/deckarep/golang-set/v2 v2.8.0
-	github.com/filipowm/go-unifi v1.8.0
+	github.com/astrawinski/unifi-terraform-provider/sdk v1.8.0
 	github.com/golangci/golangci-lint v1.64.8
 	github.com/hashicorp/go-version v1.7.0
 	github.com/hashicorp/terraform-plugin-docs v0.21.0

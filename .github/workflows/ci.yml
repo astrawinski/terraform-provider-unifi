@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: provider/go.mod
+
+      - name: Build provider
+        run: ./scripts/build-provider.sh
+
+      - name: Test provider
+        run: ./scripts/test-provider.sh
+
+      - name: Test SDK
+        run: ./scripts/test-sdk.sh

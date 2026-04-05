@@ -3,13 +3,13 @@ package settings
 import (
 	"context"
 	"fmt"
-	ut "github.com/filipowm/terraform-provider-unifi/internal/provider/types"
+	ut "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/int32validator"
 
-	"github.com/filipowm/go-unifi/unifi"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"

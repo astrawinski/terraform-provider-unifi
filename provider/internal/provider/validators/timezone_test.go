@@ -2,7 +2,7 @@ package validators_test
 
 import (
 	"context"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/validators"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"

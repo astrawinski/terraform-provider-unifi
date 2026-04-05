@@ -3,7 +3,7 @@ package validators
 import (
 	"context"
 	"fmt"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/types"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
 	"strings"
 	"time"
 

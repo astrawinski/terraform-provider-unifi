@@ -3,7 +3,7 @@ package device
 import (
 	"testing"
 
-	"github.com/filipowm/go-unifi/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
 )
 
 func TestNormalizedPortProfileForwardKeepsNativeAccessProfilesStable(t *testing.T) {

@@ -1,8 +1,6 @@
-# UniFi Client Documentation - Overview
+# UniFi Client Documentation
 
-Welcome to the in-depth documentation for the UniFi Go SDK client. 
-This client provides a robust, strongly-typed interface to interact with the UniFi Network Controller API, 
-leveraging auto-generated models and manual enhancements for undocumented endpoints.
+This section documents the UniFi Go SDK maintained in this repository. The SDK provides a strongly typed client for the UniFi Network Controller API, combining generated models with hand-maintained compatibility work for undocumented or evolving endpoints.
 
 ## Table of Contents
 
@@ -13,4 +11,4 @@ leveraging auto-generated models and manual enhancements for undocumented endpoi
 - [Migrating from paultyng/go-unifi](migrating_from_upstream.md)
 - [Advanced Topics](advanced_topics.md)
 
-Each section is designed to help you understand and effectively utilize the UniFi client in your Go projects. 
+These pages focus on using and maintaining the SDK as a standalone client surface, even though it is developed alongside the Terraform provider in the same repository.

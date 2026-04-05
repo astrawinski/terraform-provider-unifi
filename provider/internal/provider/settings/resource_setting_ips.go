@@ -2,12 +2,12 @@ package settings
 
 import (
 	"context"
-	"github.com/filipowm/go-unifi/unifi"
-	"github.com/filipowm/go-unifi/unifi/features"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
-	ut "github.com/filipowm/terraform-provider-unifi/internal/provider/types"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/utils"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/validators"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi/features"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	ut "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/utils"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"

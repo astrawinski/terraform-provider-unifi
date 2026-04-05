@@ -1,9 +1,9 @@
-package main // import "github.com/filipowm/terraform-provider-unifi"
+package main // import "github.com/astrawinski/unifi-terraform-provider/provider"
 
 import (
 	"context"
 	"flag"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov5"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
@@ -63,7 +63,7 @@ func main() {
 	log.SetFlags(log.Flags() &^ (log.Ldate | log.Ltime))
 
 	err = tf6server.Serve(
-		"registry.terraform.io/filipowm/unifi",
+		"registry.terraform.io/astrawinski/unifi",
 		muxServer.ProviderServer,
 		serveOpts...,
 	)

@@ -8,8 +8,8 @@ import (
 	"net"
 	"testing"
 
-	"github.com/filipowm/go-unifi/unifi"
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 

@@ -1,4 +1,4 @@
-module github.com/filipowm/go-unifi
+module github.com/astrawinski/unifi-terraform-provider/sdk
 
 go 1.23.5
 

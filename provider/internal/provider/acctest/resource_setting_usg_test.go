@@ -2,7 +2,7 @@ package acctest
 
 import (
 	"fmt"
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"regexp"
 	"sync"
 	"testing"

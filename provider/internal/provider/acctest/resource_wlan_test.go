@@ -2,8 +2,8 @@ package acctest
 
 import (
 	"fmt"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"net"
 	"testing"
 

@@ -3,10 +3,10 @@ package user
 import (
 	"context"
 	"errors"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/utils"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/utils"
 
-	"github.com/filipowm/go-unifi/unifi"
-	"github.com/filipowm/terraform-provider-unifi/internal/provider/base"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"

@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"github.com/hashicorp/terraform-plugin-testing/helper/acctest"
 	"net"
 	"regexp"
@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/apparentlymart/go-cidr/cidr"
-	"github.com/filipowm/go-unifi/unifi"
+	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )

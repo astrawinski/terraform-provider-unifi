@@ -1,7 +1,7 @@
 package acctest
 
 import (
-	pt "github.com/filipowm/terraform-provider-unifi/internal/provider/testing"
+	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"sync"
 	"testing"
 
