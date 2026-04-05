@@ -77,4 +77,6 @@ Releases are triggered by pushing a semantic-version tag such as `v1.1.0`.
 
 It is a historical anchor release, not the first standalone-maintenance release in the repo's current public shape.
 
+`v1.1.0` is the first recommended standalone public release.
+
 Later releases represent active maintenance in this standalone repository.
