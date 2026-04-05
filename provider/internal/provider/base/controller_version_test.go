@@ -5,7 +5,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"testing"
 
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -3,7 +3,7 @@ package validators_test
 import (
 	"context"
 	"fmt"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/validators"
 	"github.com/stretchr/testify/assert"
 	"testing"
 )

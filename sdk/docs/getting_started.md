@@ -12,7 +12,7 @@ I highly recommend to use the latest version of UniFi Go SDK, as well as update 
 Install the UniFi Go SDK by running:
 
 ```bash
-go get github.com/astrawinski/unifi-terraform-provider/sdk
+go get github.com/astrawinski/terraform-provider-unifi/sdk
 ```
 
 If you need to regenerate the client code from the API specifications, run:
@@ -144,7 +144,7 @@ if c.IsFeatureEnabled(ctx, "default", "feature-name") {
 }
 ```
 
-Library comes with a set of predefined feature names, which can be found in `github.com/astrawinski/unifi-terraform-provider/sdk/unifi/features` module. You can also use custom feature names.
+Library comes with a set of predefined feature names, which can be found in `github.com/astrawinski/terraform-provider-unifi/sdk/unifi/features` module. You can also use custom feature names.
 
 For example, you can check if the `features.ZoneBasedFirewallMigration` is available on the controller (no `unifi.ErrNotFound` raised) and enabled:
 ```go

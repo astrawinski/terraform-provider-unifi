@@ -3,9 +3,9 @@ package acctest
 import (
 	"context"
 	"fmt"
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider"
-	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider"
+	pt "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/testing"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/go-version"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov5"

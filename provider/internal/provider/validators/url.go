@@ -3,7 +3,7 @@ package validators
 import (
 	"context"
 	"fmt"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/types"
 	"net/url"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/helpers/validatordiag"

@@ -2,12 +2,12 @@ package settings
 
 import (
 	"context"
-	ut "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/types"
+	ut "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/types"
 
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/validators"
 
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"

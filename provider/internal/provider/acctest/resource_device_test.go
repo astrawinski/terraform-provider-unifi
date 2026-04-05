@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	pt "github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/testing"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	mapset "github.com/deckarep/golang-set/v2"
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
-	pt "github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/testing"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"

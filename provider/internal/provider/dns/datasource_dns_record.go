@@ -3,10 +3,10 @@ package dns
 import (
 	"context"
 	"fmt"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/utils"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/utils"
 
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-framework-validators/datasourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"

@@ -3,12 +3,12 @@ package firewall
 import (
 	"context"
 	"errors"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/utils"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/validators"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/utils"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/validators"
 	"regexp"
 
-	"github.com/astrawinski/unifi-terraform-provider/sdk/unifi"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"

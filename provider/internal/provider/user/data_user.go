@@ -2,8 +2,8 @@ package user
 
 import (
 	"context"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/base"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider/utils"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/base"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider/utils"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"

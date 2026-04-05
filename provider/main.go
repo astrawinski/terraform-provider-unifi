@@ -1,9 +1,9 @@
-package main // import "github.com/astrawinski/unifi-terraform-provider/provider"
+package main // import "github.com/astrawinski/terraform-provider-unifi/provider"
 
 import (
 	"context"
 	"flag"
-	"github.com/astrawinski/unifi-terraform-provider/provider/internal/provider"
+	"github.com/astrawinski/terraform-provider-unifi/provider/internal/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov5"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
