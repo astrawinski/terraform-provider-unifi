@@ -37,6 +37,7 @@ Consumers should use tagged releases rather than arbitrary `main` commits.
 - the repository uses one shared version stream for provider and SDK changes
 
 See [`docs/releasing.md`](docs/releasing.md) for the release policy, versioning rules, and release gates.
+The release workflow itself is rooted in `.github/workflows/release.yml` and `.goreleaser.yml`.
 
 ## Provenance And Licensing
 

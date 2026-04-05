@@ -37,6 +37,23 @@ Required before a normal release:
 - `./scripts/test-sdk.sh`
 - release notes that explain what changed and why it matters
 
+The release plumbing lives at the repository root:
+
+- `.goreleaser.yml`
+- `.github/workflows/release.yml`
+- `terraform-registry-manifest.json`
+
+The GitHub Actions release workflow also requires these repository secrets:
+
+- `GPG_PRIVATE_KEY`
+- `PASSPHRASE`
+
+Terraform Registry publication also has one-time maintainer setup outside GitHub:
+
+- add the matching public GPG key to the Terraform Registry account
+- publish `astrawinski/terraform-provider-unifi` as the `astrawinski/unifi` provider
+- keep the repository public before attempting registry publication
+
 If a change touches riskier controller behavior, additional manual or environment-specific validation may still be appropriate before release.
 
 ## Release Discipline
@@ -51,6 +68,8 @@ That usually means:
 - the validation surface is green
 - the compatibility impact is understood
 - the release notes are honest about migration or upgrade implications
+
+Releases are triggered by pushing a semantic-version tag such as `v1.1.0`.
 
 ## Version History Boundary
 
