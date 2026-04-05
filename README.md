@@ -57,7 +57,7 @@ Primary entrypoints:
 - `./scripts/test-provider.sh`
 - `./scripts/test-sdk.sh`
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contributor workflow and [`docs/provenance.md`](docs/provenance.md) for lineage details.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contributor workflow, [`docs/provenance.md`](docs/provenance.md) for lineage details, and [`docs/releasing.md`](docs/releasing.md) for the release policy.
 
 ## License
 

@@ -28,6 +28,16 @@ Use the smallest useful validation surface for the change:
 
 If a change affects provider acceptance coverage, call out any environment-specific validation limits explicitly.
 
+## Releases
+
+Consumers should use tagged releases rather than arbitrary `main` commits.
+
+- merges to `main` do not automatically create releases
+- releases are cut intentionally by the maintainer
+- the repository uses one shared version stream for provider and SDK changes
+
+See [`docs/releasing.md`](docs/releasing.md) for the release policy, versioning rules, and release gates.
+
 ## Provenance And Licensing
 
 This repository preserves upstream provenance from the `filipowm/*` and earlier `paultyng/*` UniFi Terraform projects.
