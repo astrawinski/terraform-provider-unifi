@@ -1,0 +1,18 @@
+---
+linters:
+  disable-all: true
+  enable:
+    - "gofmt"
+    - "gosimple"
+    - "govet"
+    - "ineffassign"
+    - "makezero"
+    - "misspell"
+    - "nakedret"
+    - "nilerr"
+    - "staticcheck"
+    - "unconvert"
+    - "unused"
+
+run:
+  timeout: '5m'
