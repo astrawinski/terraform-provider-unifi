@@ -133,7 +133,7 @@ This provider is a fork of the original [paultyng/terraform-provider-unifi](http
      required_providers {
        unifi = {
          source  = "astrawinski/unifi"
-         version = "~> 0.0.1"  # Use the latest version
+         version = "~> 1.1"
        }
      }
    }
