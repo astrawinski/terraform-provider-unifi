@@ -254,6 +254,28 @@ func resourceUserSetResourceData(resp *unifi.User, d *schema.ResourceData, site 
 	return nil
 }
 
+// readUserForState normalizes the controller's split user lookup surface.
+// REST lookups carry most state by ID, while MAC lookups are still needed for IP.
+func readUserForState(ctx context.Context, c *base.Client, site, id, mac string) (*unifi.User, error) {
+	resp, err := c.GetUser(ctx, site, id)
+	if errors.Is(err, unifi.ErrNotFound) && mac != "" {
+		resp, err = c.GetUserByMAC(ctx, site, mac)
+		if err != nil {
+			return nil, err
+		}
+	} else if err != nil {
+		return nil, err
+	}
+
+	macResp, err := c.GetUserByMAC(ctx, site, resp.MAC)
+	if err != nil {
+		return nil, err
+	}
+
+	resp.IP = macResp.IP
+	return resp, nil
+}
+
 func resourceUserRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 	c := meta.(*base.Client)
 
@@ -264,7 +286,7 @@ func resourceUserRead(ctx context.Context, d *schema.ResourceData, meta interfac
 		site = c.Site
 	}
 
-	resp, err := c.GetUser(ctx, site, id)
+	resp, err := readUserForState(ctx, c, site, id, d.Get("mac").(string))
 	if errors.Is(err, unifi.ErrNotFound) {
 		d.SetId("")
 		return nil
@@ -272,20 +294,6 @@ func resourceUserRead(ctx context.Context, d *schema.ResourceData, meta interfac
 	if err != nil {
 		return diag.FromErr(err)
 	}
-
-	// for some reason the IP address is only on this endpoint, so issue another request
-	macResp, err := c.GetUserByMAC(ctx, site, resp.MAC)
-	if errors.Is(err, unifi.ErrNotFound) {
-		d.SetId("")
-		return nil
-	}
-	if err != nil {
-		return diag.FromErr(err)
-	}
-
-	// TODO: should this read the override fingerprint?
-
-	resp.IP = macResp.IP
 
 	return resourceUserSetResourceData(resp, d, site)
 }
@@ -335,7 +343,19 @@ func resourceUserUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 	req.ID = d.Id()
 	req.SiteID = site
 
-	resp, err := c.UpdateUser(ctx, site, req)
+	_, err = c.UpdateUser(ctx, site, req)
+	if errors.Is(err, unifi.ErrNotFound) {
+		resp, err := readUserForState(ctx, c, site, req.ID, req.MAC)
+		if err != nil {
+			return diag.FromErr(err)
+		}
+		return resourceUserSetResourceData(resp, d, site)
+	}
+	if err != nil {
+		return diag.FromErr(err)
+	}
+
+	resp, err := readUserForState(ctx, c, site, req.ID, req.MAC)
 	if err != nil {
 		return diag.FromErr(err)
 	}
