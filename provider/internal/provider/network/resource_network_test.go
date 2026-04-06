@@ -3,6 +3,7 @@ package network
 import (
 	"testing"
 
+	"github.com/astrawinski/terraform-provider-unifi/sdk/unifi"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
@@ -26,6 +27,31 @@ func TestResourceNetworkPurposeValidation(t *testing.T) {
 		if len(errors) != 0 {
 			t.Fatalf("expected purpose %q to validate, got errors: %v", purpose, errors)
 		}
+	}
+}
+
+func TestNetworkDHCPDBootServerUsesCurrentTFTPField(t *testing.T) {
+	t.Parallel()
+
+	network := &unifi.Network{
+		DHCPDTFTPServer: "10.87.20.12",
+	}
+
+	if actual := networkDHCPDBootServer(network); actual != "10.87.20.12" {
+		t.Fatalf("expected current tftp field to populate dhcpd boot server, got %q", actual)
+	}
+}
+
+func TestNetworkDHCPDBootServerPrefersLegacyFieldWhenPresent(t *testing.T) {
+	t.Parallel()
+
+	network := &unifi.Network{
+		DHCPDBootServer: "10.87.20.12",
+		DHCPDTFTPServer: "10.87.20.13",
+	}
+
+	if actual := networkDHCPDBootServer(network); actual != "10.87.20.12" {
+		t.Fatalf("expected legacy boot field to remain authoritative when populated, got %q", actual)
 	}
 }
 

@@ -86,3 +86,30 @@ func TestNetworkUnmarshalJSON(t *testing.T) {
 		})
 	}
 }
+
+func TestNetworkMarshalJSONUsesCurrentDHCPBootServerField(t *testing.T) {
+	t.Parallel()
+
+	network := unifi.Network{
+		DHCPDBootEnabled:  true,
+		DHCPDBootServer:   "10.87.20.12",
+		DHCPDBootFilename: "boot.ipxe",
+	}
+
+	payload, err := json.Marshal(&network)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var actual map[string]any
+	if err := json.Unmarshal(payload, &actual); err != nil {
+		t.Fatal(err)
+	}
+
+	if actual["dhcpd_tftp_server"] != "10.87.20.12" {
+		t.Fatalf("expected dhcpd_tftp_server to use DHCPDBootServer, got %#v in %s", actual["dhcpd_tftp_server"], payload)
+	}
+	if _, ok := actual["dhcpd_boot_server"]; ok {
+		t.Fatalf("did not expect stale dhcpd_boot_server field in %s", payload)
+	}
+}

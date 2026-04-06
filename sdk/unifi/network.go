@@ -11,9 +11,12 @@ func (dst *Network) MarshalJSON() ([]byte, error) {
 	aux := &struct {
 		*Alias
 
-		WANEgressQOS *emptyStringInt `json:"wan_egress_qos,omitempty"`
+		DHCPDBootServer *string         `json:"dhcpd_boot_server,omitempty"`
+		DHCPDTFTPServer string          `json:"dhcpd_tftp_server,omitempty"`
+		WANEgressQOS    *emptyStringInt `json:"wan_egress_qos,omitempty"`
 	}{
-		Alias: (*Alias)(dst),
+		Alias:           (*Alias)(dst),
+		DHCPDTFTPServer: dst.DHCPDBootServer,
 	}
 
 	if dst.Purpose == "wan" {

@@ -337,7 +337,7 @@ func dataNetworkRead(ctx context.Context, d *schema.ResourceData, meta interface
 			d.Set("dhcp_enabled", n.DHCPDEnabled)
 			d.Set("dhcp_lease", n.DHCPDLeaseTime)
 			d.Set("dhcpd_boot_enabled", n.DHCPDBootEnabled)
-			d.Set("dhcpd_boot_server", n.DHCPDBootServer)
+			d.Set("dhcpd_boot_server", networkDHCPDBootServer(&n))
 			d.Set("dhcpd_boot_filename", n.DHCPDBootFilename)
 			d.Set("domain_name", n.DomainName)
 			d.Set("igmp_snooping", n.IGMPSnooping)

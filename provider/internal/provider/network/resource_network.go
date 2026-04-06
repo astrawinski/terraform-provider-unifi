@@ -774,7 +774,7 @@ func resourceNetworkSetResourceData(resp *unifi.Network, d *schema.ResourceData,
 	d.Set("dhcp_v6_stop", resp.DHCPDV6Stop)
 	d.Set("dhcpd_boot_enabled", resp.DHCPDBootEnabled)
 	d.Set("dhcpd_boot_filename", resp.DHCPDBootFilename)
-	d.Set("dhcpd_boot_server", resp.DHCPDBootServer)
+	d.Set("dhcpd_boot_server", networkDHCPDBootServer(resp))
 	d.Set("domain_name", resp.DomainName)
 	d.Set("enabled", resp.Enabled)
 	d.Set("igmp_snooping", resp.IGMPSnooping)
@@ -807,6 +807,13 @@ func resourceNetworkSetResourceData(resp *unifi.Network, d *schema.ResourceData,
 	d.Set("x_wan_password", resp.XWANPassword)
 
 	return nil
+}
+
+func networkDHCPDBootServer(network *unifi.Network) string {
+	if network.DHCPDBootServer != "" {
+		return network.DHCPDBootServer
+	}
+	return network.DHCPDTFTPServer
 }
 
 func resourceNetworkRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
