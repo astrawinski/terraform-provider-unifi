@@ -127,6 +127,11 @@ Higher values give more bandwidth to this queue
 * Critical real-time applications
 * Emergency communications
 Higher values give more bandwidth to this queue
+- `qos_profile_mode` (String) QoS profile preset for the port profile. Valid values are:
+  * `custom` - standard active port behavior with no Pro AV preset
+  * `unifi_play`, `aes67_audio`, `crestron_audio_video`, `dante_audio`, `ndi_aes67_audio`, `ndi_dante_audio`, `qsys_audio_video`, `qsys_video_dante_audio`, `sdvoe_aes67_audio`, `sdvoe_dante_audio`, `shure_audio` - Pro AV presets supported by newer UniFi controllers
+
+Newer UniFi controllers surface these choices as the Port-mode selector in the UI. Set `custom` to keep the profile in the normal Active mode instead of the Pro AV family.
 - `site` (String) The name of the UniFi site where the port profile should be created. If not specified, the default site will be used.
 - `speed` (Number) Port speed in Mbps when auto-negotiation is disabled. Common values:
 * 10 - 10 Mbps (legacy devices)
