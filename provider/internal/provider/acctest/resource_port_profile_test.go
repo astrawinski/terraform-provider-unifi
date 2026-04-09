@@ -20,6 +20,7 @@ func TestAccPortProfile_basic(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("unifi_port_profile.test", "poe_mode", "off"),
 					resource.TestCheckResourceAttr("unifi_port_profile.test", "name", name),
+					resource.TestCheckResourceAttr("unifi_port_profile.test", "qos_profile_mode", "custom"),
 				),
 			},
 			pt.ImportStep("unifi_port_profile.test"),
@@ -33,6 +34,7 @@ resource "unifi_port_profile" "test" {
 	name = "%s"
 
 	poe_mode	  = "off"
+	qos_profile_mode = "custom"
 	speed 		  = 1000
 	stp_port_mode = false
 }

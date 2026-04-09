@@ -224,6 +224,16 @@ func ResourcePortProfile() *schema.Resource {
 				Optional:     true,
 				ValidateFunc: validation.IntBetween(0, 100),
 			},
+			"qos_profile_mode": {
+				Description: "QoS profile preset for the port profile. Valid values are:\n" +
+					"  * `custom` - standard active port behavior with no Pro AV preset\n" +
+					"  * `unifi_play`, `aes67_audio`, `crestron_audio_video`, `dante_audio`, `ndi_aes67_audio`, `ndi_dante_audio`, `qsys_audio_video`, `qsys_video_dante_audio`, `sdvoe_aes67_audio`, `sdvoe_dante_audio`, `shure_audio` - Pro AV presets supported by newer UniFi controllers\n\n" +
+					"Newer UniFi controllers surface these choices as the Port-mode selector in the UI. " +
+					"Set `custom` to keep the profile in the normal Active mode instead of the Pro AV family.",
+				Type:         schema.TypeString,
+				Optional:     true,
+				ValidateFunc: validation.StringInSlice([]string{"custom", "unifi_play", "aes67_audio", "crestron_audio_video", "dante_audio", "ndi_aes67_audio", "ndi_dante_audio", "qsys_audio_video", "qsys_video_dante_audio", "sdvoe_aes67_audio", "sdvoe_dante_audio", "shure_audio"}, false),
+			},
 			"speed": {
 				Description: "Port speed in Mbps when auto-negotiation is disabled. Common values:\n" +
 					"* 10 - 10 Mbps (legacy devices)\n" +
@@ -404,27 +414,30 @@ func resourcePortProfileGetResourceData(d *schema.ResourceData) (*unifi.PortProf
 	}
 
 	return &unifi.PortProfile{
-		Autoneg:                      d.Get("autoneg").(bool),
-		Dot1XCtrl:                    d.Get("dot1x_ctrl").(string),
-		Dot1XIDleTimeout:             d.Get("dot1x_idle_timeout").(int),
-		EgressRateLimitKbps:          d.Get("egress_rate_limit_kbps").(int),
-		EgressRateLimitKbpsEnabled:   d.Get("egress_rate_limit_kbps_enabled").(bool),
-		ExcludedNetworkIDs:           excludedNetworkIDs,
-		Forward:                      d.Get("forward").(string),
-		FullDuplex:                   d.Get("full_duplex").(bool),
-		Isolation:                    d.Get("isolation").(bool),
-		LldpmedEnabled:               d.Get("lldpmed_enabled").(bool),
-		LldpmedNotifyEnabled:         d.Get("lldpmed_notify_enabled").(bool),
-		NATiveNetworkID:              d.Get("native_networkconf_id").(string),
-		Name:                         d.Get("name").(string),
-		OpMode:                       d.Get("op_mode").(string),
-		PoeMode:                      d.Get("poe_mode").(string),
-		PortSecurityEnabled:          d.Get("port_security_enabled").(bool),
-		PortSecurityMACAddress:       portSecurityMacAddress,
-		PriorityQueue1Level:          d.Get("priority_queue1_level").(int),
-		PriorityQueue2Level:          d.Get("priority_queue2_level").(int),
-		PriorityQueue3Level:          d.Get("priority_queue3_level").(int),
-		PriorityQueue4Level:          d.Get("priority_queue4_level").(int),
+		Autoneg:                    d.Get("autoneg").(bool),
+		Dot1XCtrl:                  d.Get("dot1x_ctrl").(string),
+		Dot1XIDleTimeout:           d.Get("dot1x_idle_timeout").(int),
+		EgressRateLimitKbps:        d.Get("egress_rate_limit_kbps").(int),
+		EgressRateLimitKbpsEnabled: d.Get("egress_rate_limit_kbps_enabled").(bool),
+		ExcludedNetworkIDs:         excludedNetworkIDs,
+		Forward:                    d.Get("forward").(string),
+		FullDuplex:                 d.Get("full_duplex").(bool),
+		Isolation:                  d.Get("isolation").(bool),
+		LldpmedEnabled:             d.Get("lldpmed_enabled").(bool),
+		LldpmedNotifyEnabled:       d.Get("lldpmed_notify_enabled").(bool),
+		NATiveNetworkID:            d.Get("native_networkconf_id").(string),
+		Name:                       d.Get("name").(string),
+		OpMode:                     d.Get("op_mode").(string),
+		PoeMode:                    d.Get("poe_mode").(string),
+		PortSecurityEnabled:        d.Get("port_security_enabled").(bool),
+		PortSecurityMACAddress:     portSecurityMacAddress,
+		PriorityQueue1Level:        d.Get("priority_queue1_level").(int),
+		PriorityQueue2Level:        d.Get("priority_queue2_level").(int),
+		PriorityQueue3Level:        d.Get("priority_queue3_level").(int),
+		PriorityQueue4Level:        d.Get("priority_queue4_level").(int),
+		QOSProfile: unifi.PortProfileQOSProfile{
+			QOSProfileMode: d.Get("qos_profile_mode").(string),
+		},
 		Speed:                        d.Get("speed").(int),
 		StormctrlBroadcastastEnabled: d.Get("stormctrl_bcast_enabled").(bool),
 		StormctrlBroadcastastLevel:   d.Get("stormctrl_bcast_level").(int),
@@ -465,6 +478,7 @@ func resourcePortProfileSetResourceData(resp *unifi.PortProfile, d *schema.Resou
 	d.Set("priority_queue2_level", resp.PriorityQueue2Level)
 	d.Set("priority_queue3_level", resp.PriorityQueue3Level)
 	d.Set("priority_queue4_level", resp.PriorityQueue4Level)
+	d.Set("qos_profile_mode", resp.QOSProfile.QOSProfileMode)
 	d.Set("speed", resp.Speed)
 	d.Set("stormctrl_bcast_enabled", resp.StormctrlBroadcastastEnabled)
 	d.Set("stormctrl_bcast_level", resp.StormctrlBroadcastastLevel)
